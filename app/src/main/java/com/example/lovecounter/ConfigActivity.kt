@@ -55,7 +55,10 @@ class ConfigActivity : ComponentActivity() {
                 // 3. Force Update
                 LoveWidget().update(this@ConfigActivity, glanceId)
 
-                // 4. Close Activity
+                // 4. Schedule the first midnight alarm
+                MidnightReceiver.scheduleNext(this@ConfigActivity)
+
+                // 5. Close Activity
                 val resultValue = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
                 setResult(RESULT_OK, resultValue)
                 finish()
